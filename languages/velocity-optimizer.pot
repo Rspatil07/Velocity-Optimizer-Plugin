@@ -1,0 +1,1010 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR Velocity Optimizer
+# This file is distributed under the same license as the Velocity Optimizer package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Velocity Optimizer 1.0.0\n"
+"Report-Msgid-Bugs-To: support@example.invalid\n"
+"POT-Creation-Date: 2026-07-16 09:45-0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#. translators: 1: issue count, 2: database size.
+#: velocity-optimizer/includes/class-dashboard-widget.php:86
+#, php-format
+msgid "%1$s cleanup candidates · %2$s database"
+msgstr ""
+
+#. translators: %d: expired transient count.
+#: velocity-optimizer/includes/class-health.php:179
+#, php-format
+msgid "%d expired transients are safe candidates for cleanup."
+msgstr ""
+
+#. translators: %d: revision count.
+#: velocity-optimizer/includes/class-health.php:166
+#, php-format
+msgid ""
+"%d revisions can be removed. Consider also limiting future revisions in wp-"
+"config.php."
+msgstr ""
+
+#. translators: %s: optimisation module name.
+#: velocity-optimizer/includes/class-database.php:365
+#, php-format
+msgid "%s completed successfully."
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:112
+#, php-format
+msgid "%s retained entry"
+msgid_plural "%s retained entries"
+msgstr[0] ""
+msgstr[1] ""
+
+#: velocity-optimizer/templates/system-info.php:61
+#, php-format
+msgid "%s table analysed"
+msgid_plural "%s tables analysed"
+msgstr[0] ""
+msgstr[1] ""
+
+#: velocity-optimizer/templates/dashboard.php:13
+msgid ""
+"A clear view of database clutter, cache status, and safe maintenance actions."
+msgstr ""
+
+#: velocity-optimizer/templates/system-info.php:13
+msgid ""
+"A read-only technical overview for maintenance planning and support "
+"diagnostics."
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:70
+msgid "A valid site administrator email address."
+msgstr ""
+
+#: velocity-optimizer/includes/class-admin.php:186
+#: velocity-optimizer/includes/class-security.php:85
+msgid "Access denied"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:34
+msgid "Across safe modules"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:120
+msgid "Action"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:83
+msgid "Admin toolbar button"
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:118
+msgid "All Transients"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:58
+msgid ""
+"Also deletes active transients and optimises tables. Run during low traffic."
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:302
+msgid "Another cleanup is already running. Please wait a moment and try again."
+msgstr ""
+
+#. translators: %s: formatted byte size.
+#: velocity-optimizer/includes/class-health.php:192
+#, php-format
+msgid ""
+"Approximately %s of free table space is currently reported by the database."
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:112
+msgid "Audit trail"
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:62
+msgid "Auto Drafts"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:62
+msgid "Automatic cache purge"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:42
+msgid "Automation"
+msgstr ""
+
+#: velocity-optimizer/templates/system-info.php:43
+msgid "Available purge layers"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:85
+msgid "Backup confirmation"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:70
+msgid "Backup reminder"
+msgstr ""
+
+#: velocity-optimizer/templates/system-info.php:43
+msgid "Cache detection"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:120
+msgid "Cache purge"
+msgstr ""
+
+#: velocity-optimizer/includes/class-health.php:212
+msgid ""
+"Cache purge controls will become available automatically when a supported "
+"cache plugin or persistent object cache is active."
+msgstr ""
+
+#: velocity-optimizer/includes/class-assets.php:148
+msgid "Cache purge failed. Open Velocity Optimizer for details."
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:48
+msgid "Cache status"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:168
+msgid "Cancel"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:101
+msgid "Choose an optimisation"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:25
+msgid "Choose what can be cleaned"
+msgstr ""
+
+#: velocity-optimizer/includes/class-assets.php:99
+#: velocity-optimizer/templates/optimizer-card.php:20
+#: velocity-optimizer/templates/optimizer-card.php:33
+msgid "Clean"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:63
+msgid "Clean Everything"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:58
+msgid "Clean enabled database modules"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:32
+msgid "Cleanup candidates"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:87
+msgid "Cleanup completed"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:112
+msgid "Cleanup history"
+msgstr ""
+
+#: velocity-optimizer/includes/class-ajax.php:253
+msgid "Cleanup history cleared."
+msgstr ""
+
+#: velocity-optimizer/includes/class-ajax.php:250
+msgid "Cleanup history could not be cleared."
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:115
+msgid "Clear History"
+msgstr ""
+
+#: velocity-optimizer/includes/class-assets.php:101
+#: velocity-optimizer/templates/dashboard.php:164
+msgid "Confirm database cleanup"
+msgstr ""
+
+#: velocity-optimizer/includes/class-health.php:202
+msgid "Consider scheduled maintenance"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:169
+msgid "Continue cleanup"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:13
+msgid ""
+"Control modules, automation, reports, interface options, and retained "
+"maintenance history."
+msgstr ""
+
+#: velocity-optimizer/templates/system-info.php:38
+msgid "Copy System Information"
+msgstr ""
+
+#: velocity-optimizer/templates/system-info.php:61
+msgid "Current-site table sizes"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:52
+msgid "Daily"
+msgstr ""
+
+#: velocity-optimizer/includes/class-admin.php:86
+#: velocity-optimizer/includes/class-admin.php:87
+#: velocity-optimizer/templates/app-header.php:31
+msgid "Dashboard"
+msgstr ""
+
+#: velocity-optimizer/templates/system-info.php:66
+msgid "Data"
+msgstr ""
+
+#: velocity-optimizer/templates/system-info.php:61
+msgid "Database analyser"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:70
+msgid ""
+"Database cleanup is permanent. Confirm that you have a current backup before "
+"running it on a production site."
+msgstr ""
+
+#: velocity-optimizer/includes/class-assets.php:102
+#: velocity-optimizer/templates/dashboard.php:165
+msgid ""
+"Database cleanup is permanent. Create a current database backup before "
+"continuing."
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:100
+msgid "Database optimiser"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:40
+msgid "Database size"
+msgstr ""
+
+#: velocity-optimizer/includes/class-admin.php:167
+msgid "Database version"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:120
+msgid "Date & time"
+msgstr ""
+
+#: velocity-optimizer/includes/class-admin.php:171
+msgid "Debug mode"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:87
+msgid "Delete plugin data on uninstall"
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:63
+msgid "Deletes abandoned drafts generated automatically by WordPress."
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:119
+msgid ""
+"Deletes expired and active database transients. Plugins will regenerate "
+"needed values."
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:112
+msgid "Deletes temporary option records whose expiry time has passed."
+msgstr ""
+
+#: velocity-optimizer/templates/system-info.php:21
+msgid "Detected cache layers"
+msgstr ""
+
+#: velocity-optimizer/includes/class-admin.php:171
+#: velocity-optimizer/templates/optimizer-card.php:20
+msgid "Disabled"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:28
+msgid "Disabled modules are hidden from one-click cleanup and scheduled runs."
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:120
+msgid "Duration"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:66
+msgid "Email scheduled report"
+msgstr ""
+
+#: velocity-optimizer/includes/class-assets.php:106
+msgid "Enable at least one optimisation module in Settings."
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:46
+msgid "Enable automatic cleanup"
+msgstr ""
+
+#: velocity-optimizer/includes/class-admin.php:171
+msgid "Enabled"
+msgstr ""
+
+#: velocity-optimizer/templates/system-info.php:66
+msgid "Engine"
+msgstr ""
+
+#: velocity-optimizer/templates/system-info.php:29
+msgid "Environment"
+msgstr ""
+
+#: velocity-optimizer/includes/class-scheduler.php:233
+msgid "Errors:"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:120
+msgid "Estimated data"
+msgstr ""
+
+#: velocity-optimizer/includes/class-scheduler.php:227
+#, php-format
+msgid "Estimated data cleared: %s"
+msgstr ""
+
+#: velocity-optimizer/includes/class-scheduler.php:74
+msgid "Every 30 days"
+msgstr ""
+
+#: velocity-optimizer/includes/class-cache.php:233
+msgid "Every detected cache layer was purged successfully."
+msgstr ""
+
+#: velocity-optimizer/includes/class-health.php:133
+msgid "Excellent"
+msgstr ""
+
+#: velocity-optimizer/includes/class-scheduler.php:228
+#, php-format
+msgid "Execution time: %s"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:80
+msgid "Experience and retention"
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:111
+msgid "Expired Transients"
+msgstr ""
+
+#: velocity-optimizer/includes/class-health.php:176
+msgid "Expired temporary data found"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:114
+msgid "Export CSV"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:102
+msgid "Export Settings JSON"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:50
+msgid "Frequency"
+msgstr ""
+
+#: velocity-optimizer/includes/class-health.php:137
+msgid "Good"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:24
+msgid "Health score"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:86
+msgid "History retention"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:166
+msgid ""
+"I understand this action cannot be undone and I have reviewed my backup."
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:100
+msgid "Import / Export"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:105
+msgid "Import Settings"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:58
+msgid "Include aggressive modules"
+msgstr ""
+
+#: velocity-optimizer/templates/system-info.php:66
+msgid "Indexes"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:80
+msgid "Interface & data"
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:703
+msgid "Invalid comment cleanup criterion."
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:482
+msgid "Invalid post cleanup criterion."
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:86
+msgid "Keep logs from 7 to 3650 days."
+msgstr ""
+
+#: velocity-optimizer/includes/class-health.php:144
+msgid "Maintenance recommended"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:103
+msgid "Manage modules"
+msgstr ""
+
+#: velocity-optimizer/includes/class-admin.php:169
+msgid "Memory limit"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:54
+msgid "Monthly (30 days)"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:101
+msgid "Move validated settings between Velocity Optimizer installations."
+msgstr ""
+
+#: velocity-optimizer/includes/class-admin.php:168
+msgid "Multisite"
+msgstr ""
+
+#: velocity-optimizer/includes/class-health.php:141
+msgid "Needs attention"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:74
+#, php-format
+msgid "Next scheduled run: %s"
+msgstr ""
+
+#: velocity-optimizer/includes/class-admin.php:168
+#: velocity-optimizer/includes/class-admin.php:170
+msgid "No"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:123
+msgid "No cleanup history yet."
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:132
+#: velocity-optimizer/templates/system-info.php:54
+msgid "No supported cache detected"
+msgstr ""
+
+#: velocity-optimizer/includes/class-health.php:211
+msgid "No supported cache layer detected"
+msgstr ""
+
+#: velocity-optimizer/includes/class-cache.php:230
+msgid "No supported cache plugin or persistent object cache was detected."
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:50
+msgid "No supported layer detected"
+msgstr ""
+
+#: velocity-optimizer/includes/class-health.php:220
+msgid "No urgent maintenance found"
+msgstr ""
+
+#: velocity-optimizer/templates/system-info.php:21
+msgid "None"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:57
+msgid "One-click maintenance"
+msgstr ""
+
+#: velocity-optimizer/includes/class-dashboard-widget.php:95
+msgid "Open Optimizer"
+msgstr ""
+
+#: velocity-optimizer/includes/class-toolbar.php:61
+msgid "Open Velocity Optimizer"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:12
+msgid "Optimisation Dashboard"
+msgstr ""
+
+#: velocity-optimizer/includes/class-assets.php:105
+msgid "Optimisation complete."
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:25
+msgid "Optimisation modules"
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:125
+msgid "Optimize Database Tables"
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:76
+msgid "Orphaned Post Meta"
+msgstr ""
+
+#: velocity-optimizer/templates/system-info.php:66
+msgid "Overhead"
+msgstr ""
+
+#: velocity-optimizer/includes/class-admin.php:166
+msgid "PHP version"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:103
+msgid "Paste exported JSON"
+msgstr ""
+
+#: velocity-optimizer/includes/class-assets.php:108
+msgid "Permanently delete all cleanup history?"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:87
+msgid "Permanently drops history and settings when the plugin is deleted."
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:84
+msgid "Permanently removes comments already marked as spam and their metadata."
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:91
+msgid "Permanently removes comments in the trash and their metadata."
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:70
+msgid ""
+"Permanently removes posts, pages, and custom content currently in the trash."
+msgstr ""
+
+#: velocity-optimizer/includes/class-cache.php:145
+msgid "Persistent Object Cache"
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:104
+msgid "Pingbacks"
+msgstr ""
+
+#: velocity-optimizer/includes/class-admin.php:164
+msgid "Plugin version"
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:55
+msgid "Post Revisions"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:76
+msgid "Preparing optimisation…"
+msgstr ""
+
+#: velocity-optimizer/templates/system-info.php:49
+msgid "Public purge API detected"
+msgstr ""
+
+#: velocity-optimizer/includes/class-toolbar.php:69
+#: velocity-optimizer/templates/dashboard.php:121
+#: velocity-optimizer/templates/dashboard.php:137
+#: velocity-optimizer/templates/system-info.php:52
+msgid "Purge Entire Cache"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:62
+msgid "Purge detected caches once after a manual or scheduled cleanup."
+msgstr ""
+
+#: velocity-optimizer/includes/class-toolbar.php:73
+msgid "Purge every detected cache layer"
+msgstr ""
+
+#: velocity-optimizer/includes/class-cache.php:212
+msgid "Purged successfully."
+msgstr ""
+
+#: velocity-optimizer/includes/class-assets.php:147
+msgid "Purging cache…"
+msgstr ""
+
+#: velocity-optimizer/includes/class-assets.php:100
+msgid "Purging…"
+msgstr ""
+
+#: velocity-optimizer/templates/optimizer-card.php:20
+msgid "Ready"
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:126
+msgid ""
+"Reclaims free table space using the database engine’s native optimisation "
+"command."
+msgstr ""
+
+#: velocity-optimizer/includes/class-scheduler.php:226
+#, php-format
+msgid "Records removed: %s"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:120
+msgid "Removed"
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:56
+msgid ""
+"Removes historical post and page revisions while keeping the published "
+"content."
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:98
+msgid ""
+"Removes legacy trackback entries that are rarely useful on modern sites."
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:77
+msgid "Removes metadata whose parent post no longer exists."
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:105
+msgid "Removes pingback comment records and their associated metadata."
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:70
+msgid "Report recipient"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:85
+msgid "Require an acknowledgement before manual database cleanup."
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:96
+msgid "Reset Defaults"
+msgstr ""
+
+#: velocity-optimizer/includes/class-assets.php:107
+msgid "Reset all plugin settings to their defaults?"
+msgstr ""
+
+#: velocity-optimizer/templates/optimizer-card.php:30
+msgid "Review warning first"
+msgstr ""
+
+#: velocity-optimizer/includes/class-health.php:163
+msgid "Revision growth is high"
+msgstr ""
+
+#: velocity-optimizer/templates/system-info.php:66
+msgid "Rows"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:46
+msgid "Runs enabled safe modules through WP-Cron."
+msgstr ""
+
+#: velocity-optimizer/templates/system-info.php:29
+msgid "Runtime details"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:95
+msgid "Save Settings"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:93
+msgid "Save changes"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:42
+msgid "Scheduled maintenance"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:66
+msgid "Sends a short result summary after scheduled maintenance."
+msgstr ""
+
+#: velocity-optimizer/includes/class-admin.php:119
+msgid "Settings"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:12
+msgid "Settings & Cleanup History"
+msgstr ""
+
+#: velocity-optimizer/includes/class-admin.php:95
+#: velocity-optimizer/includes/class-admin.php:96
+#: velocity-optimizer/templates/app-header.php:32
+msgid "Settings & History"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:94
+msgid "Settings are validated on the server before they are stored."
+msgstr ""
+
+#: velocity-optimizer/includes/class-ajax.php:218
+msgid "Settings imported. Reloading…"
+msgstr ""
+
+#: velocity-optimizer/includes/class-ajax.php:200
+msgid "Settings reset to defaults. Reloading…"
+msgstr ""
+
+#: velocity-optimizer/includes/class-ajax.php:185
+msgid "Settings saved."
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:84
+msgid "Show the health score on the main Dashboard screen."
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:83
+msgid "Show the instant Purge Entire Cache action in the top bar."
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:20
+msgid "Site optimisation summary"
+msgstr ""
+
+#: velocity-optimizer/includes/class-admin.php:172
+msgid "Site timezone"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:144
+msgid "Smart recommendations"
+msgstr ""
+
+#: velocity-optimizer/includes/class-cache.php:236
+msgid ""
+"Some cache layers were purged, but at least one adapter reported an error."
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:83
+msgid "Spam Comments"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:120
+msgid "Status"
+msgstr ""
+
+#: velocity-optimizer/includes/class-scheduler.php:225
+#, php-format
+msgid "Status: %s"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:50
+msgid "Supported layers detected"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:128
+msgid "System"
+msgstr ""
+
+#: velocity-optimizer/includes/class-admin.php:104
+#: velocity-optimizer/includes/class-admin.php:105
+#: velocity-optimizer/templates/app-header.php:33
+#: velocity-optimizer/templates/system-info.php:12
+msgid "System Information"
+msgstr ""
+
+#: velocity-optimizer/includes/class-assets.php:109
+msgid "System information copied."
+msgstr ""
+
+#: velocity-optimizer/templates/system-info.php:66
+msgid "Table"
+msgstr ""
+
+#: velocity-optimizer/includes/class-health.php:189
+msgid "Table overhead is available to reclaim"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:59
+msgid ""
+"Tasks run sequentially so you can see real progress and receive an "
+"individual result for every module."
+msgstr ""
+
+#: velocity-optimizer/includes/class-ajax.php:284
+msgid "The CSV output stream could not be opened."
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:831
+msgid "The database rejected the optimisation query."
+msgstr ""
+
+#: velocity-optimizer/includes/class-cache.php:239
+msgid "The detected cache layer could not be purged."
+msgstr ""
+
+#: velocity-optimizer/templates/system-info.php:54
+msgid ""
+"The purge control will activate automatically when a supported cache plugin "
+"or persistent object cache is available."
+msgstr ""
+
+#: velocity-optimizer/includes/class-assets.php:104
+msgid "The request could not be completed. Please try again."
+msgstr ""
+
+#: velocity-optimizer/includes/class-ajax.php:214
+msgid "The selected JSON is not a valid Velocity Optimizer settings export."
+msgstr ""
+
+#: velocity-optimizer/includes/class-health.php:203
+msgid ""
+"This database is larger than 250 MB. A weekly safe cleanup can help control "
+"routine clutter."
+msgstr ""
+
+#: velocity-optimizer/includes/class-assets.php:103
+msgid ""
+"This operation may remove active temporary data or lock database tables "
+"briefly. Run it during a low-traffic period."
+msgstr ""
+
+#: velocity-optimizer/includes/class-ajax.php:112
+msgid "This optimisation module is disabled in Settings."
+msgstr ""
+
+#: velocity-optimizer/templates/app-header.php:26
+msgid "Toggle colour mode"
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:97
+msgid "Trackbacks"
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:90
+msgid "Trashed Comments"
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:69
+msgid "Trashed Posts"
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:298
+msgid "Unknown optimisation module."
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:120
+msgid "User"
+msgstr ""
+
+#: velocity-optimizer/includes/class-admin.php:75
+#: velocity-optimizer/includes/class-admin.php:76
+#: velocity-optimizer/includes/class-toolbar.php:59
+#: velocity-optimizer/templates/app-header.php:21
+msgid "Velocity Optimizer"
+msgstr ""
+
+#: velocity-optimizer/includes/class-dashboard-widget.php:62
+msgid "Velocity Optimizer Health"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:125
+msgid ""
+"Velocity Optimizer calls the public purge API for every supported cache "
+"layer it detects."
+msgstr ""
+
+#: velocity-optimizer/includes/class-scheduler.php:223
+msgid "Velocity Optimizer completed scheduled maintenance."
+msgstr ""
+
+#. translators: %s: dashboard URL.
+#: velocity-optimizer/includes/class-notifications.php:59
+#, php-format
+msgid ""
+"Velocity Optimizer is ready. <a href=\"%s\">Review the database analysis</a> "
+"and create a backup before your first cleanup."
+msgstr ""
+
+#: velocity-optimizer/templates/app-header.php:30
+msgid "Velocity Optimizer navigation"
+msgstr ""
+
+#: velocity-optimizer/includes/class-admin.php:170
+msgid "WP-Cron disabled"
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:50
+msgid "WP-Cron runs when the site receives traffic."
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:53
+msgid "Weekly"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:145
+msgid "What to review next"
+msgstr ""
+
+#: velocity-optimizer/includes/class-database.php:558
+msgid "WordPress could not permanently delete a trashed media attachment."
+msgstr ""
+
+#: velocity-optimizer/templates/settings.php:84
+msgid "WordPress dashboard widget"
+msgstr ""
+
+#: velocity-optimizer/includes/class-admin.php:165
+msgid "WordPress version"
+msgstr ""
+
+#: velocity-optimizer/includes/class-assets.php:98
+msgid "Working…"
+msgstr ""
+
+#: velocity-optimizer/includes/class-admin.php:168
+#: velocity-optimizer/includes/class-admin.php:170
+msgid "Yes"
+msgstr ""
+
+#: velocity-optimizer/includes/class-admin.php:185
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: velocity-optimizer/includes/class-security.php:68
+#: velocity-optimizer/includes/class-security.php:84
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: velocity-optimizer/includes/class-health.php:221
+msgid ""
+"Your database is in good shape. Continue monitoring it after content "
+"imports, migrations, and plugin changes."
+msgstr ""
+
+#: velocity-optimizer/includes/class-security.php:61
+msgid "Your security token expired. Refresh the page and try again."
+msgstr ""
+
+#. translators: %s: website name.
+#: velocity-optimizer/includes/class-scheduler.php:218
+#, php-format
+msgid "[%s] Scheduled optimisation report"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:90
+msgid "cleaned"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:93
+msgid "estimated data cleared"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:92
+msgid "execution time"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:91
+msgid "remaining"
+msgstr ""
+
+#: velocity-optimizer/templates/dashboard.php:42
+msgid "tables analysed"
+msgstr ""
+
+#: velocity-optimizer/templates/optimizer-card.php:25
+msgid "total count"
+msgstr ""
