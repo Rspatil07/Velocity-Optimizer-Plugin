@@ -80,7 +80,9 @@ A lightweight and modern WordPress optimization plugin that improves website per
 
 ## 📸 Screenshots
 
-
+<img width="1366" height="2405" alt="velocity-plugin-img-1" src="https://github.com/user-attachments/assets/2458cab0-d41b-4781-8743-f6a8b99cae22" />
+<img width="1366" height="2653" alt="velocity-plugin-img-2" src="https://github.com/user-attachments/assets/d8add959-345b-4ac4-bfcd-5d7fdbd201bc" />
+<img width="1366" height="2381" alt="velocity-plugin-img-3" src="https://github.com/user-attachments/assets/54b7acca-7785-48c8-94ee-28214360579c" />
 
 ## 🚀 Installation
 
