@@ -80,7 +80,7 @@ A lightweight and modern WordPress optimization plugin that improves website per
 
 ## 📸 Screenshots
 
-_Add screenshots of the dashboard, cleanup modules, settings page, and admin toolbar here._
+
 
 ## 🚀 Installation
 
