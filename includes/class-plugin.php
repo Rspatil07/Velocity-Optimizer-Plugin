@@ -75,20 +75,20 @@ final class Plugin {
 			dirname( VELOCITY_OPTIMIZER_BASENAME ) . '/languages'
 		);
 
-		$security     = new Security();
-		$settings     = new Settings();
-		$logger       = new Logger();
-		$database     = new Database();
-		$cache        = new Cache();
-		$health       = new Health( $database, $cache, $settings );
-		$scheduler    = new Scheduler( $database, $cache, $logger, $settings );
-		$assets       = new Assets( $settings, $security, $database );
-		$admin        = new Admin( $database, $cache, $health, $logger, $settings, $security );
-		$ajax         = new Ajax( $database, $cache, $health, $logger, $settings, $scheduler, $security );
-		$toolbar      = new Toolbar( $settings, $security );
-		$notices      = new Notifications( $security );
-		$widget       = new Dashboard_Widget( $health, $settings, $security );
-		$cli          = new CLI( $database, $cache, $health, $logger, $settings );
+		$security  = new Security();
+		$settings  = new Settings();
+		$logger    = new Logger();
+		$database  = new Database();
+		$cache     = new Cache();
+		$health    = new Health( $database, $cache, $settings );
+		$scheduler = new Scheduler( $database, $cache, $logger, $settings );
+		$assets    = new Assets( $settings, $security, $database );
+		$admin     = new Admin( $database, $cache, $health, $logger, $settings, $security );
+		$ajax      = new Ajax( $database, $cache, $health, $logger, $settings, $scheduler, $security );
+		$toolbar   = new Toolbar( $settings, $security );
+		$notices   = new Notifications( $security );
+		$widget    = new Dashboard_Widget( $health, $settings, $security );
+		$cli       = new CLI( $database, $cache, $health, $logger, $settings );
 
 		$this->services = compact(
 			'security',
@@ -127,4 +127,3 @@ final class Plugin {
 		return isset( $this->services[ $name ] ) ? $this->services[ $name ] : null;
 	}
 }
-

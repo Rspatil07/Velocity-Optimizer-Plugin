@@ -14,9 +14,21 @@ $page_description = __( 'Control modules, automation, reports, interface options
 $active_page      = 'settings';
 $export_settings  = wp_nonce_url( admin_url( 'admin-post.php?action=velocity_optimizer_export_settings' ), 'velocity_optimizer_export_settings' );
 $export_logs      = wp_nonce_url( admin_url( 'admin-post.php?action=velocity_optimizer_export_logs' ), 'velocity_optimizer_export_logs' );
+
+$next_run_label = $next_run ? sprintf(
+	/* translators: %s: formatted date and time of the next scheduled run. */
+	__( 'Next scheduled run: %s', 'velocity-optimizer' ),
+	wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $next_run )
+) : '';
+
+$log_count_label = sprintf(
+	/* translators: %s: number of retained cleanup history entries. */
+	_n( '%s retained entry', '%s retained entries', $log_count, 'velocity-optimizer' ),
+	number_format_i18n( $log_count )
+);
 ?>
 <div class="wrap vo-wrap vo-app" data-vo-theme="light">
-	<?php include VELOCITY_OPTIMIZER_PATH . 'templates/app-header.php'; ?>
+	<?php require VELOCITY_OPTIMIZER_PATH . 'templates/app-header.php'; ?>
 
 	<form id="vo-settings-form" class="vo-settings-layout">
 		<div class="vo-settings-main">
@@ -71,7 +83,7 @@ $export_logs      = wp_nonce_url( admin_url( 'admin-post.php?action=velocity_opt
 					<input type="email" name="settings[email_recipient]" value="<?php echo esc_attr( $settings['email_recipient'] ); ?>">
 				</label>
 				<?php if ( $next_run ) : ?>
-					<p class="vo-next-run"><?php echo wp_kses( \VelocityOptimizer\Helpers::icon( 'clock' ), \VelocityOptimizer\Helpers::svg_kses() ); ?> <?php echo esc_html( sprintf( __( 'Next scheduled run: %s', 'velocity-optimizer' ), wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $next_run ) ) ); ?></p>
+					<p class="vo-next-run"><?php echo wp_kses( \VelocityOptimizer\Helpers::icon( 'clock' ), \VelocityOptimizer\Helpers::svg_kses() ); ?> <?php echo esc_html( $next_run_label ); ?></p>
 				<?php endif; ?>
 			</section>
 
@@ -109,7 +121,7 @@ $export_logs      = wp_nonce_url( admin_url( 'admin-post.php?action=velocity_opt
 
 	<section class="vo-panel vo-history-panel">
 		<div class="vo-panel-header vo-history-header">
-			<div><span class="vo-eyebrow"><?php esc_html_e( 'Audit trail', 'velocity-optimizer' ); ?></span><h2><?php esc_html_e( 'Cleanup history', 'velocity-optimizer' ); ?></h2><p><?php echo esc_html( sprintf( _n( '%s retained entry', '%s retained entries', $log_count, 'velocity-optimizer' ), number_format_i18n( $log_count ) ) ); ?></p></div>
+			<div><span class="vo-eyebrow"><?php esc_html_e( 'Audit trail', 'velocity-optimizer' ); ?></span><h2><?php esc_html_e( 'Cleanup history', 'velocity-optimizer' ); ?></h2><p><?php echo esc_html( $log_count_label ); ?></p></div>
 			<div class="vo-header-actions">
 				<a class="vo-button vo-button-secondary" href="<?php echo esc_url( $export_logs ); ?>"><?php esc_html_e( 'Export CSV', 'velocity-optimizer' ); ?></a>
 				<button class="vo-button vo-button-ghost" id="vo-clear-logs" type="button" <?php disabled( 0, $log_count ); ?>><?php esc_html_e( 'Clear History', 'velocity-optimizer' ); ?></button>

@@ -26,7 +26,7 @@ final class Cache {
 	 */
 	public function adapters() {
 		$adapters = array(
-			'litespeed' => array(
+			'litespeed'      => array(
 				'label'  => 'LiteSpeed Cache',
 				'detect' => static function () {
 					return defined( 'LSCWP_V' ) || class_exists( '\\LiteSpeed\\Purge' );
@@ -35,7 +35,7 @@ final class Cache {
 					do_action( 'litespeed_purge_all' );
 				},
 			),
-			'wp_rocket' => array(
+			'wp_rocket'      => array(
 				'label'  => 'WP Rocket',
 				'detect' => static function () {
 					return function_exists( 'rocket_clean_domain' );
@@ -62,7 +62,7 @@ final class Cache {
 					wp_cache_clear_cache();
 				},
 			),
-			'flyingpress' => array(
+			'flyingpress'    => array(
 				'label'  => 'FlyingPress',
 				'detect' => static function () {
 					return is_callable( array( '\\FlyingPress\\Purge', 'purge_everything' ) );
@@ -71,7 +71,7 @@ final class Cache {
 					\FlyingPress\Purge::purge_everything();
 				},
 			),
-			'breeze' => array(
+			'breeze'         => array(
 				'label'  => 'Breeze',
 				'detect' => static function () {
 					return defined( 'BREEZE_VERSION' ) || class_exists( 'Breeze_Admin' ) || class_exists( 'Breeze_PurgeCache' );
@@ -87,10 +87,10 @@ final class Cache {
 						return;
 					}
 
-					throw new RuntimeException( 'Breeze is active, but its public purge API is unavailable.' );
+					throw new RuntimeException( esc_html__( 'Breeze is active, but its public purge API is unavailable.', 'velocity-optimizer' ) );
 				},
 			),
-			'siteground' => array(
+			'siteground'     => array(
 				'label'  => 'SiteGround Speed Optimizer',
 				'detect' => static function () {
 					return function_exists( 'sg_cachepress_purge_cache' );
@@ -99,7 +99,7 @@ final class Cache {
 					sg_cachepress_purge_cache();
 				},
 			),
-			'nitropack' => array(
+			'nitropack'      => array(
 				'label'  => 'NitroPack',
 				'detect' => static function () {
 					return function_exists( 'nitropack_sdk_purge' );
@@ -108,7 +108,7 @@ final class Cache {
 					nitropack_sdk_purge( null, null, 'Velocity Optimizer manual purge' );
 				},
 			),
-			'autoptimize' => array(
+			'autoptimize'    => array(
 				'label'  => 'Autoptimize',
 				'detect' => static function () {
 					return is_callable( array( 'autoptimizeCache', 'clearall' ) );
@@ -117,38 +117,38 @@ final class Cache {
 					autoptimizeCache::clearall();
 				},
 			),
-			'hummingbird' => array(
+			'hummingbird'    => array(
 				'label'  => 'Hummingbird',
 				'detect' => static function () {
 					return defined( 'WPHB_VERSION' ) || has_action( 'wphb_clear_page_cache' );
 				},
 				'purge'  => static function () {
 					if ( ! has_action( 'wphb_clear_page_cache' ) ) {
-						throw new RuntimeException( 'Hummingbird is active, but its purge hook is unavailable.' );
+						throw new RuntimeException( esc_html__( 'Hummingbird is active, but its purge hook is unavailable.', 'velocity-optimizer' ) );
 					}
 					do_action( 'wphb_clear_page_cache' );
 				},
 			),
-			'wp_optimize' => array(
+			'wp_optimize'    => array(
 				'label'  => 'WP-Optimize Cache',
 				'detect' => static function () {
 					return defined( 'WPO_VERSION' ) || has_action( 'wpo_purge_all_cache' );
 				},
 				'purge'  => static function () {
 					if ( ! has_action( 'wpo_purge_all_cache' ) ) {
-						throw new RuntimeException( 'WP-Optimize is active, but its purge hook is unavailable.' );
+						throw new RuntimeException( esc_html__( 'WP-Optimize is active, but its purge hook is unavailable.', 'velocity-optimizer' ) );
 					}
 					do_action( 'wpo_purge_all_cache' );
 				},
 			),
-			'object_cache' => array(
+			'object_cache'   => array(
 				'label'  => __( 'Persistent Object Cache', 'velocity-optimizer' ),
 				'detect' => static function () {
 					return function_exists( 'wp_using_ext_object_cache' ) && wp_using_ext_object_cache();
 				},
 				'purge'  => static function () {
 					if ( ! wp_cache_flush() ) {
-						throw new RuntimeException( 'The object-cache backend did not confirm the flush.' );
+						throw new RuntimeException( esc_html__( 'The object-cache backend did not confirm the flush.', 'velocity-optimizer' ) );
 					}
 				},
 			),
@@ -187,6 +187,7 @@ final class Cache {
 	 * Purge all detected supported cache layers.
 	 *
 	 * @return array<string,mixed>
+	 * @throws RuntimeException When an adapter has no callable purge method; caught internally per adapter.
 	 */
 	public function purge_all() {
 		$started = microtime( true );
@@ -201,7 +202,7 @@ final class Cache {
 				}
 
 				if ( ! is_callable( $adapter['purge'] ) ) {
-					throw new RuntimeException( 'The cache adapter has no callable purge method.' );
+					throw new RuntimeException( esc_html__( 'The cache adapter has no callable purge method.', 'velocity-optimizer' ) );
 				}
 
 				call_user_func( $adapter['purge'] );
@@ -252,4 +253,3 @@ final class Cache {
 		);
 	}
 }
-

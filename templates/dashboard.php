@@ -15,7 +15,7 @@ $active_page      = 'dashboard';
 $enabled_count    = count( array_filter( $settings['modules'] ) );
 ?>
 <div class="wrap vo-wrap vo-app" data-vo-theme="light">
-	<?php include VELOCITY_OPTIMIZER_PATH . 'templates/app-header.php'; ?>
+	<?php require VELOCITY_OPTIMIZER_PATH . 'templates/app-header.php'; ?>
 
 	<section class="vo-summary-grid" aria-label="<?php esc_attr_e( 'Site optimisation summary', 'velocity-optimizer' ); ?>">
 		<article class="vo-summary-card vo-health-card">

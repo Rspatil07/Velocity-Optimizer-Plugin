@@ -16,22 +16,46 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class Admin {
 
-	/** @var Database */
+	/**
+	 * Database service.
+	 *
+	 * @var Database
+	 */
 	private $database;
 
-	/** @var Cache */
+	/**
+	 * Cache service.
+	 *
+	 * @var Cache
+	 */
 	private $cache;
 
-	/** @var Health */
+	/**
+	 * Health service.
+	 *
+	 * @var Health
+	 */
 	private $health;
 
-	/** @var Logger */
+	/**
+	 * Logger service.
+	 *
+	 * @var Logger
+	 */
 	private $logger;
 
-	/** @var Settings */
+	/**
+	 * Settings service.
+	 *
+	 * @var Settings
+	 */
 	private $settings;
 
-	/** @var Security */
+	/**
+	 * Security service.
+	 *
+	 * @var Security
+	 */
 	private $security;
 
 	/**
@@ -161,15 +185,15 @@ final class Admin {
 		$tables       = $this->database->get_table_analysis();
 		$cache_layers = $this->cache->detected();
 		$system_info  = array(
-			__( 'Plugin version', 'velocity-optimizer' )  => VELOCITY_OPTIMIZER_VERSION,
+			__( 'Plugin version', 'velocity-optimizer' )   => VELOCITY_OPTIMIZER_VERSION,
 			__( 'WordPress version', 'velocity-optimizer' ) => get_bloginfo( 'version' ),
-			__( 'PHP version', 'velocity-optimizer' )     => PHP_VERSION,
+			__( 'PHP version', 'velocity-optimizer' )      => PHP_VERSION,
 			__( 'Database version', 'velocity-optimizer' ) => $wpdb->db_version(),
-			__( 'Multisite', 'velocity-optimizer' )       => is_multisite() ? __( 'Yes', 'velocity-optimizer' ) : __( 'No', 'velocity-optimizer' ),
-			__( 'Memory limit', 'velocity-optimizer' )    => WP_MEMORY_LIMIT,
+			__( 'Multisite', 'velocity-optimizer' )        => is_multisite() ? __( 'Yes', 'velocity-optimizer' ) : __( 'No', 'velocity-optimizer' ),
+			__( 'Memory limit', 'velocity-optimizer' )     => WP_MEMORY_LIMIT,
 			__( 'WP-Cron disabled', 'velocity-optimizer' ) => defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ? __( 'Yes', 'velocity-optimizer' ) : __( 'No', 'velocity-optimizer' ),
-			__( 'Debug mode', 'velocity-optimizer' )      => defined( 'WP_DEBUG' ) && WP_DEBUG ? __( 'Enabled', 'velocity-optimizer' ) : __( 'Disabled', 'velocity-optimizer' ),
-			__( 'Site timezone', 'velocity-optimizer' )   => wp_timezone_string(),
+			__( 'Debug mode', 'velocity-optimizer' )       => defined( 'WP_DEBUG' ) && WP_DEBUG ? __( 'Enabled', 'velocity-optimizer' ) : __( 'Disabled', 'velocity-optimizer' ),
+			__( 'Site timezone', 'velocity-optimizer' )    => wp_timezone_string(),
 		);
 		include VELOCITY_OPTIMIZER_PATH . 'templates/system-info.php';
 	}

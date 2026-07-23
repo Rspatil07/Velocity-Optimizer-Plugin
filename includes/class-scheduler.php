@@ -23,16 +23,32 @@ final class Scheduler {
 	 */
 	const CRON_HOOK = 'velocity_optimizer_scheduled_cleanup';
 
-	/** @var Database */
+	/**
+	 * Database service.
+	 *
+	 * @var Database
+	 */
 	private $database;
 
-	/** @var Cache */
+	/**
+	 * Cache service.
+	 *
+	 * @var Cache
+	 */
 	private $cache;
 
-	/** @var Logger */
+	/**
+	 * Logger service.
+	 *
+	 * @var Logger
+	 */
 	private $logger;
 
-	/** @var Settings */
+	/**
+	 * Settings service.
+	 *
+	 * @var Settings
+	 */
 	private $settings;
 
 	/**
@@ -204,11 +220,11 @@ final class Scheduler {
 	/**
 	 * Send a plain-text scheduled maintenance report.
 	 *
-	 * @param string              $recipient      Report recipient.
-	 * @param int                 $removed        Records removed.
-	 * @param int                 $bytes          Estimated bytes.
-	 * @param float               $duration       Milliseconds.
-	 * @param string              $status         Overall status.
+	 * @param string               $recipient      Report recipient.
+	 * @param int                  $removed        Records removed.
+	 * @param int                  $bytes          Estimated bytes.
+	 * @param float                $duration       Milliseconds.
+	 * @param string               $status         Overall status.
 	 * @param array<string,string> $errors         Module errors.
 	 * @return void
 	 */
@@ -222,10 +238,26 @@ final class Scheduler {
 		$lines = array(
 			__( 'Velocity Optimizer completed scheduled maintenance.', 'velocity-optimizer' ),
 			'',
-			sprintf( __( 'Status: %s', 'velocity-optimizer' ), ucfirst( $status ) ),
-			sprintf( __( 'Records removed: %s', 'velocity-optimizer' ), number_format_i18n( $removed ) ),
-			sprintf( __( 'Estimated data cleared: %s', 'velocity-optimizer' ), Helpers::format_bytes( $bytes ) ),
-			sprintf( __( 'Execution time: %s', 'velocity-optimizer' ), Helpers::format_duration( $duration ) ),
+			sprintf(
+				/* translators: %s: overall run status, e.g. Success, Partial, or Error. */
+				__( 'Status: %s', 'velocity-optimizer' ),
+				ucfirst( $status )
+			),
+			sprintf(
+				/* translators: %s: number of records removed. */
+				__( 'Records removed: %s', 'velocity-optimizer' ),
+				number_format_i18n( $removed )
+			),
+			sprintf(
+				/* translators: %s: formatted byte size. */
+				__( 'Estimated data cleared: %s', 'velocity-optimizer' ),
+				Helpers::format_bytes( $bytes )
+			),
+			sprintf(
+				/* translators: %s: formatted execution duration. */
+				__( 'Execution time: %s', 'velocity-optimizer' ),
+				Helpers::format_duration( $duration )
+			),
 		);
 
 		if ( ! empty( $errors ) ) {
@@ -240,4 +272,3 @@ final class Scheduler {
 		wp_mail( $recipient, $subject, implode( "\n", $lines ) );
 	}
 }
-

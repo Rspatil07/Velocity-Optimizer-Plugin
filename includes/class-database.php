@@ -13,8 +13,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 /**
  * Performs direct, bounded database maintenance operations.
+ *
+ * This class intentionally issues direct, uncached SQL: it exists to clean and
+ * measure core tables in bulk, which is outside the scope of the WP object
+ * cache and the Options/Post APIs. Every interpolated identifier (column or
+ * table name) is checked against a hardcoded allow-list before use, and every
+ * value is passed through $wpdb->prepare() placeholders.
  */
 final class Database {
 
@@ -51,77 +58,77 @@ final class Database {
 	 */
 	public function get_modules() {
 		return array(
-			'post_revisions'       => array(
+			'post_revisions'     => array(
 				'label'       => __( 'Post Revisions', 'velocity-optimizer' ),
 				'description' => __( 'Removes historical post and page revisions while keeping the published content.', 'velocity-optimizer' ),
 				'icon'        => 'revision',
 				'dangerous'   => false,
 				'scheduled'   => true,
 			),
-			'auto_drafts'          => array(
+			'auto_drafts'        => array(
 				'label'       => __( 'Auto Drafts', 'velocity-optimizer' ),
 				'description' => __( 'Deletes abandoned drafts generated automatically by WordPress.', 'velocity-optimizer' ),
 				'icon'        => 'draft',
 				'dangerous'   => false,
 				'scheduled'   => true,
 			),
-			'trashed_posts'        => array(
+			'trashed_posts'      => array(
 				'label'       => __( 'Trashed Posts', 'velocity-optimizer' ),
 				'description' => __( 'Permanently removes posts, pages, and custom content currently in the trash.', 'velocity-optimizer' ),
 				'icon'        => 'trash',
 				'dangerous'   => false,
 				'scheduled'   => true,
 			),
-			'orphaned_post_meta'   => array(
+			'orphaned_post_meta' => array(
 				'label'       => __( 'Orphaned Post Meta', 'velocity-optimizer' ),
 				'description' => __( 'Removes metadata whose parent post no longer exists.', 'velocity-optimizer' ),
 				'icon'        => 'meta',
 				'dangerous'   => false,
 				'scheduled'   => true,
 			),
-			'spam_comments'        => array(
+			'spam_comments'      => array(
 				'label'       => __( 'Spam Comments', 'velocity-optimizer' ),
 				'description' => __( 'Permanently removes comments already marked as spam and their metadata.', 'velocity-optimizer' ),
 				'icon'        => 'comment',
 				'dangerous'   => false,
 				'scheduled'   => true,
 			),
-			'trashed_comments'     => array(
+			'trashed_comments'   => array(
 				'label'       => __( 'Trashed Comments', 'velocity-optimizer' ),
 				'description' => __( 'Permanently removes comments in the trash and their metadata.', 'velocity-optimizer' ),
 				'icon'        => 'trash',
 				'dangerous'   => false,
 				'scheduled'   => true,
 			),
-			'trackbacks'           => array(
+			'trackbacks'         => array(
 				'label'       => __( 'Trackbacks', 'velocity-optimizer' ),
 				'description' => __( 'Removes legacy trackback entries that are rarely useful on modern sites.', 'velocity-optimizer' ),
 				'icon'        => 'trackback',
 				'dangerous'   => false,
 				'scheduled'   => true,
 			),
-			'pingbacks'            => array(
+			'pingbacks'          => array(
 				'label'       => __( 'Pingbacks', 'velocity-optimizer' ),
 				'description' => __( 'Removes pingback comment records and their associated metadata.', 'velocity-optimizer' ),
 				'icon'        => 'trackback',
 				'dangerous'   => false,
 				'scheduled'   => true,
 			),
-			'expired_transients'   => array(
+			'expired_transients' => array(
 				'label'       => __( 'Expired Transients', 'velocity-optimizer' ),
 				'description' => __( 'Deletes temporary option records whose expiry time has passed.', 'velocity-optimizer' ),
 				'icon'        => 'transient',
 				'dangerous'   => false,
 				'scheduled'   => true,
 			),
-			'all_transients'       => array(
+			'all_transients'     => array(
 				'label'       => __( 'All Transients', 'velocity-optimizer' ),
 				'description' => __( 'Deletes expired and active database transients. Plugins will regenerate needed values.', 'velocity-optimizer' ),
 				'icon'        => 'transient',
 				'dangerous'   => true,
 				'scheduled'   => false,
 			),
-			'optimize_tables'      => array(
+			'optimize_tables'    => array(
 				'label'       => __( 'Optimize Database Tables', 'velocity-optimizer' ),
 				'description' => __( 'Reclaims free table space using the database engine’s native optimisation command.', 'velocity-optimizer' ),
 				'icon'        => 'database',
@@ -181,8 +188,8 @@ final class Database {
 		if ( is_array( $comment_counts ) ) {
 			$counts['spam_comments']    = absint( $comment_counts['spam'] );
 			$counts['trashed_comments'] = absint( $comment_counts['trashed'] );
-			$counts['trackbacks']        = absint( $comment_counts['trackbacks'] );
-			$counts['pingbacks']         = absint( $comment_counts['pingbacks'] );
+			$counts['trackbacks']       = absint( $comment_counts['trackbacks'] );
+			$counts['pingbacks']        = absint( $comment_counts['pingbacks'] );
 		}
 
 		$counts['orphaned_post_meta'] = absint(
@@ -472,6 +479,7 @@ final class Database {
 	 * @param string $value            Criterion value.
 	 * @param bool   $include_comments Whether to delete attached comments.
 	 * @return void
+	 * @throws RuntimeException When the column is not in the allowed list.
 	 */
 	private function delete_post_rows( $column, $value, $include_comments ) {
 		global $wpdb;
@@ -558,7 +566,9 @@ final class Database {
 					throw new RuntimeException( esc_html__( 'WordPress could not permanently delete a trashed media attachment.', 'velocity-optimizer' ) );
 				}
 			}
-		} while ( count( $ids ) === 100 );
+
+			$id_count = count( $ids );
+		} while ( 100 === $id_count );
 	}
 
 	/**
@@ -693,6 +703,7 @@ final class Database {
 	 * @param string $column Trusted comments table column.
 	 * @param string $value  Criterion value.
 	 * @return void
+	 * @throws RuntimeException When the column is not in the allowed list.
 	 */
 	private function delete_comments( $column, $value ) {
 		global $wpdb;
@@ -852,16 +863,16 @@ final class Database {
 		}
 
 		$table_map = array(
-			'post_revisions'      => $wpdb->posts,
-			'auto_drafts'         => $wpdb->posts,
-			'trashed_posts'       => $wpdb->posts,
-			'orphaned_post_meta'  => $wpdb->postmeta,
-			'spam_comments'       => $wpdb->comments,
-			'trashed_comments'    => $wpdb->comments,
-			'trackbacks'          => $wpdb->comments,
-			'pingbacks'           => $wpdb->comments,
-			'expired_transients'  => $wpdb->options,
-			'all_transients'      => $wpdb->options,
+			'post_revisions'     => $wpdb->posts,
+			'auto_drafts'        => $wpdb->posts,
+			'trashed_posts'      => $wpdb->posts,
+			'orphaned_post_meta' => $wpdb->postmeta,
+			'spam_comments'      => $wpdb->comments,
+			'trashed_comments'   => $wpdb->comments,
+			'trackbacks'         => $wpdb->comments,
+			'pingbacks'          => $wpdb->comments,
+			'expired_transients' => $wpdb->options,
+			'all_transients'     => $wpdb->options,
 		);
 
 		$target = isset( $table_map[ $module ] ) ? $table_map[ $module ] : '';
@@ -892,3 +903,4 @@ final class Database {
 		}
 	}
 }
+// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare

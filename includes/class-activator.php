@@ -117,7 +117,8 @@ final class Activator {
 				restore_current_blog();
 			}
 
-			$offset += $limit;
-		} while ( count( $site_ids ) === $limit );
+			$offset    += $limit;
+			$site_count = count( $site_ids );
+		} while ( $site_count === $limit );
 	}
 }

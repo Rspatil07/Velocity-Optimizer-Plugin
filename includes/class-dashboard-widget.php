@@ -16,13 +16,25 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class Dashboard_Widget {
 
-	/** @var Health */
+	/**
+	 * Health service.
+	 *
+	 * @var Health
+	 */
 	private $health;
 
-	/** @var Settings */
+	/**
+	 * Settings service.
+	 *
+	 * @var Settings
+	 */
 	private $settings;
 
-	/** @var Security */
+	/**
+	 * Security service.
+	 *
+	 * @var Security
+	 */
 	private $security;
 
 	/**

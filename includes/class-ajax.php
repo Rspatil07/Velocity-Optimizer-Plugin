@@ -18,25 +18,53 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class Ajax {
 
-	/** @var Database */
+	/**
+	 * Database service.
+	 *
+	 * @var Database
+	 */
 	private $database;
 
-	/** @var Cache */
+	/**
+	 * Cache service.
+	 *
+	 * @var Cache
+	 */
 	private $cache;
 
-	/** @var Health */
+	/**
+	 * Health service.
+	 *
+	 * @var Health
+	 */
 	private $health;
 
-	/** @var Logger */
+	/**
+	 * Logger service.
+	 *
+	 * @var Logger
+	 */
 	private $logger;
 
-	/** @var Settings */
+	/**
+	 * Settings service.
+	 *
+	 * @var Settings
+	 */
 	private $settings;
 
-	/** @var Scheduler */
+	/**
+	 * Scheduler service.
+	 *
+	 * @var Scheduler
+	 */
 	private $scheduler;
 
-	/** @var Security */
+	/**
+	 * Security service.
+	 *
+	 * @var Security
+	 */
 	private $security;
 
 	/**
@@ -103,7 +131,9 @@ final class Ajax {
 	public function clean_module() {
 		$this->security->authorize_ajax();
 
-		$module  = isset( $_POST['module'] ) ? sanitize_key( wp_unslash( $_POST['module'] ) ) : '';
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce already verified above via Security::authorize_ajax().
+		$module = isset( $_POST['module'] ) ? sanitize_key( wp_unslash( $_POST['module'] ) ) : '';
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce already verified above via Security::authorize_ajax().
 		$context = isset( $_POST['context'] ) ? sanitize_key( wp_unslash( $_POST['context'] ) ) : 'single';
 		$context = in_array( $context, array( 'single', 'batch' ), true ) ? $context : 'single';
 		$started = microtime( true );
@@ -149,6 +179,7 @@ final class Ajax {
 	 */
 	public function purge_cache() {
 		$this->security->authorize_ajax();
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce already verified above via Security::authorize_ajax().
 		$source = isset( $_POST['source'] ) ? sanitize_key( wp_unslash( $_POST['source'] ) ) : 'manual';
 		$source = in_array( $source, array( 'manual', 'toolbar', 'cleanup' ), true ) ? $source : 'manual';
 		$result = $this->cache->purge_all();
@@ -177,6 +208,7 @@ final class Ajax {
 	 */
 	public function save_settings() {
 		$this->security->authorize_ajax();
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified above; raw values are validated and cast field-by-field in Settings::sanitize().
 		$input    = isset( $_POST['settings'] ) && is_array( $_POST['settings'] ) ? wp_unslash( $_POST['settings'] ) : array();
 		$settings = $this->settings->update( $input );
 
@@ -207,6 +239,7 @@ final class Ajax {
 	 */
 	public function import_settings() {
 		$this->security->authorize_ajax();
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified above; the decoded payload is structurally validated below and re-sanitized field-by-field in Settings::sanitize().
 		$json = isset( $_POST['payload'] ) ? wp_unslash( $_POST['payload'] ) : '';
 		$data = json_decode( $json, true );
 
@@ -225,6 +258,7 @@ final class Ajax {
 	 */
 	public function get_logs() {
 		$this->security->authorize_ajax();
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce already verified above via Security::authorize_ajax().
 		$page   = isset( $_POST['page'] ) ? max( 1, absint( $_POST['page'] ) ) : 1;
 		$limit  = 50;
 		$offset = ( $page - 1 ) * $limit;
@@ -284,7 +318,19 @@ final class Ajax {
 			wp_die( esc_html__( 'The CSV output stream could not be opened.', 'velocity-optimizer' ) );
 		}
 
-		fputcsv( $output, array( 'Date', 'User', 'Source', 'Action', 'Records removed', 'Duration (ms)', 'Estimated bytes', 'Status' ) );
+		fputcsv(
+			$output,
+			array(
+				__( 'Date', 'velocity-optimizer' ),
+				__( 'User', 'velocity-optimizer' ),
+				__( 'Source', 'velocity-optimizer' ),
+				__( 'Action', 'velocity-optimizer' ),
+				__( 'Records removed', 'velocity-optimizer' ),
+				__( 'Duration (ms)', 'velocity-optimizer' ),
+				__( 'Estimated bytes', 'velocity-optimizer' ),
+				__( 'Status', 'velocity-optimizer' ),
+			)
+		);
 		$offset = 0;
 		$limit  = 200;
 
@@ -307,9 +353,11 @@ final class Ajax {
 				);
 			}
 
-			$offset += $limit;
-		} while ( count( $rows ) === $limit );
+			$offset   += $limit;
+			$row_count = count( $rows );
+		} while ( $row_count === $limit );
 
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose -- Streaming a generated CSV export to php://output; WP_Filesystem does not support output streams.
 		fclose( $output );
 		exit;
 	}

@@ -34,6 +34,7 @@ function velocity_optimizer_uninstall_site() {
 	$table = $wpdb->prefix . 'velocity_optimizer_logs';
 
 	if ( preg_match( '/^[A-Za-z0-9_]+$/', $table ) ) {
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.DirectDatabaseQuery.NoCaching -- Table identifiers cannot be placeholders; $table is validated against a strict allow-list pattern above. This runs once on uninstall, so there is nothing to cache.
 		$wpdb->query( 'DROP TABLE IF EXISTS `' . $table . '`' );
 	}
 
@@ -60,9 +61,9 @@ if ( is_multisite() ) {
 			restore_current_blog();
 		}
 
-		$offset += $limit;
-	} while ( count( $site_ids ) === $limit );
+		$offset    += $limit;
+		$site_count = count( $site_ids );
+	} while ( $site_count === $limit );
 } else {
 	velocity_optimizer_uninstall_site();
 }
-

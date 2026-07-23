@@ -1,3 +1,6 @@
 <?php
-// Silence is golden.
-
+/**
+ * Silence is golden. Prevents directory listing when accessed directly.
+ *
+ * @package VelocityOptimizer
+ */

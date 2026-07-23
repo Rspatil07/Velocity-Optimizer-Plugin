@@ -18,19 +18,39 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class CLI {
 
-	/** @var Database */
+	/**
+	 * Database service.
+	 *
+	 * @var Database
+	 */
 	private $database;
 
-	/** @var Cache */
+	/**
+	 * Cache service.
+	 *
+	 * @var Cache
+	 */
 	private $cache;
 
-	/** @var Health */
+	/**
+	 * Health service.
+	 *
+	 * @var Health
+	 */
 	private $health;
 
-	/** @var Logger */
+	/**
+	 * Logger service.
+	 *
+	 * @var Logger
+	 */
 	private $logger;
 
-	/** @var Settings */
+	/**
+	 * Settings service.
+	 *
+	 * @var Settings
+	 */
 	private $settings;
 
 	/**
@@ -75,9 +95,28 @@ final class CLI {
 	 */
 	public function status() {
 		$snapshot = $this->health->snapshot( true );
-		\WP_CLI::log( 'Health score: ' . $snapshot['health_score'] . '/100 (' . $snapshot['health_label'] . ')' );
-		\WP_CLI::log( 'Database size: ' . $snapshot['database_size_label'] );
-		\WP_CLI::log( 'Cleanup candidates: ' . number_format_i18n( $snapshot['total_issues'] ) );
+		\WP_CLI::log(
+			sprintf(
+				/* translators: 1: health score out of 100, 2: health label. */
+				__( 'Health score: %1$s/100 (%2$s)', 'velocity-optimizer' ),
+				$snapshot['health_score'],
+				$snapshot['health_label']
+			)
+		);
+		\WP_CLI::log(
+			sprintf(
+				/* translators: %s: formatted database size. */
+				__( 'Database size: %s', 'velocity-optimizer' ),
+				$snapshot['database_size_label']
+			)
+		);
+		\WP_CLI::log(
+			sprintf(
+				/* translators: %s: number of cleanup candidates found. */
+				__( 'Cleanup candidates: %s', 'velocity-optimizer' ),
+				number_format_i18n( $snapshot['total_issues'] )
+			)
+		);
 
 		$items   = array();
 		$modules = $this->database->get_modules();
@@ -119,16 +158,22 @@ final class CLI {
 		$settings = $this->settings->get();
 
 		if ( 'all' !== $target && ! isset( $modules[ $target ] ) ) {
-			\WP_CLI::error( 'Use a valid module key or "all".' );
+			\WP_CLI::error( __( 'Use a valid module key or "all".', 'velocity-optimizer' ) );
 		}
 
-		\WP_CLI::confirm( 'Database cleanup is permanent. Continue?', $assoc_args );
+		\WP_CLI::confirm( __( 'Database cleanup is permanent. Continue?', 'velocity-optimizer' ), $assoc_args );
 		$targets = 'all' === $target ? array_keys( $modules ) : array( $target );
 		$total   = 0;
 
 		foreach ( $targets as $module ) {
 			if ( empty( $settings['modules'][ $module ] ) ) {
-				\WP_CLI::warning( $module . ' is disabled; skipped.' );
+				\WP_CLI::warning(
+					sprintf(
+						/* translators: %s: module key. */
+						__( '%s is disabled; skipped.', 'velocity-optimizer' ),
+						$module
+					)
+				);
 				continue;
 			}
 
@@ -136,14 +181,35 @@ final class CLI {
 				$result = $this->database->clean( $module, 'cli' );
 				$total += (int) $result['cleaned'];
 				$this->logger->add( $module, $result['cleaned'], $result['duration_ms'], 'success', $result, 'cli', 0, $result['estimated_bytes'] );
-				\WP_CLI::success( $result['label'] . ': ' . $result['cleaned'] . ' cleaned, ' . $result['remaining'] . ' remaining.' );
+				\WP_CLI::success(
+					sprintf(
+						/* translators: 1: module label, 2: cleaned count, 3: remaining count. */
+						__( '%1$s: %2$s cleaned, %3$s remaining.', 'velocity-optimizer' ),
+						$result['label'],
+						$result['cleaned'],
+						$result['remaining']
+					)
+				);
 			} catch ( Throwable $error ) {
 				$this->logger->add( $module, 0, 0, 'error', array( 'message' => $error->getMessage() ), 'cli', 0 );
-				\WP_CLI::warning( $module . ': ' . $error->getMessage() );
+				\WP_CLI::warning(
+					sprintf(
+						/* translators: 1: module key, 2: error message. */
+						__( '%1$s: %2$s', 'velocity-optimizer' ),
+						$module,
+						$error->getMessage()
+					)
+				);
 			}
 		}
 
-		\WP_CLI::log( 'Total cleaned: ' . number_format_i18n( $total ) );
+		\WP_CLI::log(
+			sprintf(
+				/* translators: %s: total records cleaned. */
+				__( 'Total cleaned: %s', 'velocity-optimizer' ),
+				number_format_i18n( $total )
+			)
+		);
 	}
 
 	/**
