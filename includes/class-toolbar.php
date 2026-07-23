@@ -16,10 +16,18 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class Toolbar {
 
-	/** @var Settings */
+	/**
+	 * Settings service.
+	 *
+	 * @var Settings
+	 */
 	private $settings;
 
-	/** @var Security */
+	/**
+	 * Security service.
+	 *
+	 * @var Security
+	 */
 	private $security;
 
 	/**
@@ -76,4 +84,3 @@ final class Toolbar {
 		);
 	}
 }
-

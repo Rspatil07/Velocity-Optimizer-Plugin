@@ -224,7 +224,7 @@
 		if (!values.length) {
 			const empty = document.createElement('span');
 			empty.className = 'vo-chip';
-			empty.textContent = 'No supported cache detected';
+			empty.textContent = strings.noCacheDetected || 'No supported cache detected';
 			container.appendChild(empty);
 			return;
 		}
@@ -333,7 +333,7 @@
 		}
 
 		if (!active.length) {
-			toast('All enabled modules are already clean.', 'success');
+			toast(strings.allClean || 'All enabled modules are already clean.', 'success');
 			return;
 		}
 
@@ -514,7 +514,7 @@
 		if (importer) {
 			importer.addEventListener('click', async function () {
 				const payload = document.getElementById('vo-import-payload').value.trim();
-				if (!payload) { toast('Paste a settings export first.', 'warning'); return; }
+				if (!payload) { toast(strings.pastePayload || 'Paste a settings export first.', 'warning'); return; }
 				setLoading(importer, true, strings.working || 'Working…');
 				try {
 					const result = await api('velocity_optimizer_import_settings', {payload: payload});
@@ -571,7 +571,7 @@
 				}
 				toast(strings.copied || 'System information copied.', 'success');
 			} catch (error) {
-				toast('System information could not be copied.', 'error');
+				toast(strings.copyFailed || 'System information could not be copied.', 'error');
 			}
 		});
 	}

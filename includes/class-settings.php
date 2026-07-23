@@ -35,17 +35,17 @@ final class Settings {
 
 		return array(
 			'modules'                      => $modules,
-			'toolbar_enabled'               => true,
-			'dashboard_widget'              => true,
-			'backup_reminder'               => true,
-			'schedule_enabled'              => false,
-			'schedule_frequency'            => 'weekly',
-			'aggressive_scheduled_cleanup'  => false,
-			'auto_cache_purge'              => false,
-			'email_report'                  => false,
-			'email_recipient'               => (string) get_option( 'admin_email', '' ),
-			'log_retention_days'            => 90,
-			'delete_data_on_uninstall'      => false,
+			'toolbar_enabled'              => true,
+			'dashboard_widget'             => true,
+			'backup_reminder'              => true,
+			'schedule_enabled'             => false,
+			'schedule_frequency'           => 'weekly',
+			'aggressive_scheduled_cleanup' => false,
+			'auto_cache_purge'             => false,
+			'email_report'                 => false,
+			'email_recipient'              => (string) get_option( 'admin_email', '' ),
+			'log_retention_days'           => 90,
+			'delete_data_on_uninstall'     => false,
 		);
 	}
 
@@ -73,13 +73,13 @@ final class Settings {
 	/**
 	 * Return one setting.
 	 *
-	 * @param string $key     Setting key.
-	 * @param mixed  $default Fallback value.
+	 * @param string $key      Setting key.
+	 * @param mixed  $fallback Fallback value.
 	 * @return mixed
 	 */
-	public function get_value( $key, $default = null ) {
+	public function get_value( $key, $fallback = null ) {
 		$settings = $this->get();
-		return array_key_exists( $key, $settings ) ? $settings[ $key ] : $default;
+		return array_key_exists( $key, $settings ) ? $settings[ $key ] : $fallback;
 	}
 
 	/**
@@ -114,14 +114,14 @@ final class Settings {
 			$output[ $key ] = ! empty( $input[ $key ] );
 		}
 
-		$frequencies = array( 'daily', 'weekly', 'velocity_optimizer_monthly' );
-		$frequency   = isset( $input['schedule_frequency'] ) ? sanitize_key( $input['schedule_frequency'] ) : $defaults['schedule_frequency'];
+		$frequencies                  = array( 'daily', 'weekly', 'velocity_optimizer_monthly' );
+		$frequency                    = isset( $input['schedule_frequency'] ) ? sanitize_key( $input['schedule_frequency'] ) : $defaults['schedule_frequency'];
 		$output['schedule_frequency'] = in_array( $frequency, $frequencies, true ) ? $frequency : $defaults['schedule_frequency'];
 
-		$email = isset( $input['email_recipient'] ) ? sanitize_email( wp_unslash( $input['email_recipient'] ) ) : '';
+		$email                     = isset( $input['email_recipient'] ) ? sanitize_email( wp_unslash( $input['email_recipient'] ) ) : '';
 		$output['email_recipient'] = is_email( $email ) ? $email : $defaults['email_recipient'];
 
-		$retention = isset( $input['log_retention_days'] ) ? absint( $input['log_retention_days'] ) : $defaults['log_retention_days'];
+		$retention                    = isset( $input['log_retention_days'] ) ? absint( $input['log_retention_days'] ) : $defaults['log_retention_days'];
 		$output['log_retention_days'] = min( 3650, max( 7, $retention ) );
 
 		return apply_filters( 'velocity_optimizer_sanitized_settings', $output, $input );
@@ -181,4 +181,3 @@ final class Settings {
 		);
 	}
 }
-

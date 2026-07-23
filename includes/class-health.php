@@ -21,13 +21,25 @@ final class Health {
 	 */
 	const SNAPSHOT_TRANSIENT = 'velocity_optimizer_snapshot';
 
-	/** @var Database */
+	/**
+	 * Database service.
+	 *
+	 * @var Database
+	 */
 	private $database;
 
-	/** @var Cache */
+	/**
+	 * Cache service.
+	 *
+	 * @var Cache
+	 */
 	private $cache;
 
-	/** @var Settings */
+	/**
+	 * Settings service.
+	 *
+	 * @var Settings
+	 */
 	private $settings;
 
 	/**

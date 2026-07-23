@@ -19,9 +19,15 @@ foreach ( $system_info as $label => $value ) {
 }
 
 $copy_lines[] = __( 'Detected cache layers', 'velocity-optimizer' ) . ': ' . ( $cache_layers ? implode( ', ', wp_list_pluck( $cache_layers, 'label' ) ) : __( 'None', 'velocity-optimizer' ) );
+
+$table_count_label = sprintf(
+	/* translators: %s: number of database tables analysed. */
+	_n( '%s table analysed', '%s tables analysed', count( $tables ), 'velocity-optimizer' ),
+	number_format_i18n( count( $tables ) )
+);
 ?>
 <div class="wrap vo-wrap vo-app" data-vo-theme="light">
-	<?php include VELOCITY_OPTIMIZER_PATH . 'templates/app-header.php'; ?>
+	<?php require VELOCITY_OPTIMIZER_PATH . 'templates/app-header.php'; ?>
 
 	<section class="vo-two-column vo-system-grid">
 		<article class="vo-panel">
@@ -58,7 +64,7 @@ $copy_lines[] = __( 'Detected cache layers', 'velocity-optimizer' ) . ': ' . ( $
 
 	<section class="vo-panel vo-history-panel">
 		<div class="vo-panel-header">
-			<div><span class="vo-eyebrow"><?php esc_html_e( 'Database analyser', 'velocity-optimizer' ); ?></span><h2><?php esc_html_e( 'Current-site table sizes', 'velocity-optimizer' ); ?></h2><p><?php echo esc_html( sprintf( _n( '%s table analysed', '%s tables analysed', count( $tables ), 'velocity-optimizer' ), number_format_i18n( count( $tables ) ) ) ); ?></p></div>
+			<div><span class="vo-eyebrow"><?php esc_html_e( 'Database analyser', 'velocity-optimizer' ); ?></span><h2><?php esc_html_e( 'Current-site table sizes', 'velocity-optimizer' ); ?></h2><p><?php echo esc_html( $table_count_label ); ?></p></div>
 			<div class="vo-summary-icon vo-cyan"><?php echo wp_kses( \VelocityOptimizer\Helpers::icon( 'database' ), \VelocityOptimizer\Helpers::svg_kses() ); ?></div>
 		</div>
 		<div class="vo-table-wrap">

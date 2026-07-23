@@ -16,13 +16,25 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class Assets {
 
-	/** @var Settings */
+	/**
+	 * Settings service.
+	 *
+	 * @var Settings
+	 */
 	private $settings;
 
-	/** @var Security */
+	/**
+	 * Security service.
+	 *
+	 * @var Security
+	 */
 	private $security;
 
-	/** @var Database */
+	/**
+	 * Database service.
+	 *
+	 * @var Database
+	 */
 	private $database;
 
 	/**
@@ -107,6 +119,10 @@ final class Assets {
 					'resetConfirm'     => __( 'Reset all plugin settings to their defaults?', 'velocity-optimizer' ),
 					'clearLogsConfirm' => __( 'Permanently delete all cleanup history?', 'velocity-optimizer' ),
 					'copied'           => __( 'System information copied.', 'velocity-optimizer' ),
+					'copyFailed'       => __( 'System information could not be copied.', 'velocity-optimizer' ),
+					'noCacheDetected'  => __( 'No supported cache detected', 'velocity-optimizer' ),
+					'allClean'         => __( 'All enabled modules are already clean.', 'velocity-optimizer' ),
+					'pastePayload'     => __( 'Paste a settings export first.', 'velocity-optimizer' ),
 				),
 			)
 		);
@@ -151,4 +167,3 @@ final class Assets {
 		);
 	}
 }
-

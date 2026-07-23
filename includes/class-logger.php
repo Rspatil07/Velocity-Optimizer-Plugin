@@ -11,8 +11,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared
 /**
  * Stores and retrieves maintenance history.
+ *
+ * This class intentionally issues direct, uncached SQL against its own
+ * dedicated log table: history rows are write-once/read-paginated audit
+ * data, which does not belong in the object cache. The table name is always
+ * built from $wpdb->prefix (never user input), and every value is passed
+ * through $wpdb->prepare() placeholders.
  */
 final class Logger {
 
@@ -83,15 +90,15 @@ final class Logger {
 		$result = $wpdb->insert(
 			$this->table_name(),
 			array(
-				'created_at'       => current_time( 'mysql', true ),
-				'user_id'          => $user_id,
-				'source'           => $source,
-				'action_name'      => substr( sanitize_text_field( $action_name ), 0, 100 ),
-				'records_removed'  => max( 0, (int) $records_removed ),
-				'duration_ms'      => max( 0, (float) $duration_ms ),
-				'estimated_bytes'  => max( 0, (int) $estimated_bytes ),
-				'status'           => $status,
-				'details'          => wp_json_encode( $details ),
+				'created_at'      => current_time( 'mysql', true ),
+				'user_id'         => $user_id,
+				'source'          => $source,
+				'action_name'     => substr( sanitize_text_field( $action_name ), 0, 100 ),
+				'records_removed' => max( 0, (int) $records_removed ),
+				'duration_ms'     => max( 0, (float) $duration_ms ),
+				'estimated_bytes' => max( 0, (int) $estimated_bytes ),
+				'status'          => $status,
+				'details'         => wp_json_encode( $details ),
 			),
 			array( '%s', '%d', '%s', '%s', '%d', '%f', '%d', '%s', '%s' )
 		);
@@ -163,4 +170,4 @@ final class Logger {
 		return $wpdb->query( $wpdb->prepare( "DELETE FROM {$table} WHERE created_at < %s", $threshold ) );
 	}
 }
-
+// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared

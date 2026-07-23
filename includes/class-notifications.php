@@ -16,7 +16,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class Notifications {
 
-	/** @var Security */
+	/**
+	 * Security service.
+	 *
+	 * @var Security
+	 */
 	private $security;
 
 	/**
